@@ -1,0 +1,2156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070A0F">
+    <title>Apex Agency — Projects Dashboard</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #070A0F;
+            --panel: rgba(255, 255, 255, 0.06);
+            --panel-2: rgba(255, 255, 255, 0.09);
+            --stroke: rgba(255, 255, 255, 0.12);
+            --text: rgba(255, 255, 255, 0.92);
+            --muted: rgba(255, 255, 255, 0.72);
+            --faint: rgba(255, 255, 255, 0.54);
+            --shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+            --brand: #B7FF5A;
+            --brand-2: #7AA2FF;
+            --danger: #FF5C7A;
+            --radius: 18px;
+            --radius-sm: 12px;
+            --container: 1120px;
+            --ring: 0 0 0 4px rgba(183, 255, 90, 0.18);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+            background: radial-gradient(1200px 700px at 15% 10%, rgba(122, 162, 255, 0.16), transparent 55%),
+                radial-gradient(900px 600px at 85% 15%, rgba(183, 255, 90, 0.13), transparent 55%),
+                radial-gradient(800px 600px at 60% 95%, rgba(255, 92, 122, 0.10), transparent 60%),
+                var(--bg);
+            color: var(--text);
+            line-height: 1.45;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        h1,
+        h2,
+        h3 {
+            margin: 0;
+            letter-spacing: -0.02em;
+        }
+
+        h1 {
+            font-size: clamp(2.2rem, 2.5vw + 1.4rem, 3.6rem);
+            line-height: 1.05;
+        }
+
+        h2 {
+            font-size: clamp(1.6rem, 1.4vw + 1.2rem, 2.3rem);
+            line-height: 1.1;
+        }
+
+        h3 {
+            font-size: 1.125rem;
+            line-height: 1.25;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            transform: translateY(-160%);
+            background: rgba(0, 0, 0, 0.72);
+            border: 1px solid var(--stroke);
+            padding: 10px 12px;
+            border-radius: 12px;
+            color: var(--text);
+            z-index: 999;
+        }
+
+        .skip-link:focus {
+            transform: translateY(0);
+            outline: none;
+            box-shadow: var(--ring);
+        }
+
+        .container {
+            width: min(var(--container), calc(100% - 40px));
+            margin: 0 auto;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(7, 10, 15, 0.58);
+        }
+
+        .topbar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 14px 0;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 680;
+            letter-spacing: 0.01em;
+        }
+
+        .mark {
+            width: 34px;
+            height: 34px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(183, 255, 90, 0.9), rgba(122, 162, 255, 0.75));
+            box-shadow: 0 18px 40px rgba(183, 255, 90, 0.10), 0 18px 40px rgba(122, 162, 255, 0.12);
+        }
+
+        .brand span {
+            color: rgba(255, 255, 255, 0.92);
+        }
+
+        .brand strong {
+            display: block;
+            font-weight: 800;
+        }
+
+        .brand small {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 560;
+            color: var(--faint);
+            margin-top: 2px;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .nav a {
+            color: rgba(255, 255, 255, 0.78);
+            font-weight: 560;
+            padding: 10px 10px;
+            border-radius: 12px;
+            transition: background 160ms ease, color 160ms ease;
+        }
+
+        .nav a:hover {
+            background: rgba(255, 255, 255, 0.06);
+            color: rgba(255, 255, 255, 0.92);
+        }
+
+        .nav a:focus-visible {
+            outline: none;
+            box-shadow: var(--ring);
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border-radius: 14px;
+            padding: 12px 14px;
+            font-weight: 650;
+            letter-spacing: 0.01em;
+            border: 1px solid var(--stroke);
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text);
+            transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.16);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn:focus-visible {
+            outline: none;
+            box-shadow: var(--ring);
+        }
+
+        .btn-primary {
+            border-color: rgba(183, 255, 90, 0.28);
+            background: linear-gradient(135deg, rgba(183, 255, 90, 0.18), rgba(122, 162, 255, 0.10));
+        }
+
+        .btn-primary strong {
+            color: rgba(183, 255, 90, 0.95);
+        }
+
+        .btn-danger {
+            border-color: rgba(255, 92, 122, 0.26);
+            background: rgba(255, 92, 122, 0.10);
+        }
+
+        .btn-danger strong {
+            color: rgba(255, 92, 122, 0.92);
+        }
+
+        .btn-small {
+            padding: 9px 11px;
+            border-radius: 12px;
+            font-weight: 650;
+        }
+
+        .btn[disabled] {
+            opacity: 0.55;
+            pointer-events: none;
+        }
+
+        .icon {
+            width: 18px;
+            height: 18px;
+            opacity: 0.9;
+        }
+
+        .menu-btn {
+            display: none;
+            padding: 12px 12px;
+        }
+
+        section {
+            padding: 56px 0;
+        }
+
+        .section-head {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 18px;
+            margin-bottom: 22px;
+        }
+
+        .section-head p {
+            max-width: 60ch;
+        }
+
+        .panel {
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.03));
+            border-radius: var(--radius);
+            padding: 18px;
+            box-shadow: 0 22px 70px rgba(0, 0, 0, 0.34);
+        }
+
+        .panel h3+p {
+            margin-top: 10px;
+        }
+
+        .list {
+            display: grid;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .item {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 12px;
+            padding: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            border-radius: 16px;
+            background: rgba(0, 0, 0, 0.16);
+        }
+
+        .badge {
+            width: 30px;
+            height: 30px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: linear-gradient(135deg, rgba(183, 255, 90, 0.16), rgba(122, 162, 255, 0.12));
+        }
+
+        .item strong {
+            display: block;
+        }
+
+        .item span {
+            display: block;
+            margin-top: 4px;
+            color: var(--faint);
+            font-size: 0.95rem;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(0, 0, 0, 0.20);
+            padding: 6px 10px;
+            border-radius: 999px;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 520ms ease, transform 520ms ease;
+            will-change: opacity, transform;
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        label {
+            display: grid;
+            gap: 8px;
+            font-weight: 650;
+            color: rgba(255, 255, 255, 0.82);
+            font-size: 0.95rem;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(0, 0, 0, 0.20);
+            color: rgba(255, 255, 255, 0.90);
+            padding: 12px 12px;
+            font: inherit;
+            transition: box-shadow 160ms ease, border-color 160ms ease, background 160ms ease;
+        }
+
+        textarea {
+            min-height: 128px;
+            resize: vertical;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            box-shadow: var(--ring);
+            border-color: rgba(183, 255, 90, 0.26);
+            background: rgba(0, 0, 0, 0.26);
+        }
+
+        .toast {
+            display: none;
+            margin-top: 10px;
+            padding: 12px 12px;
+            border-radius: 14px;
+            border: 1px solid rgba(183, 255, 90, 0.26);
+            background: rgba(183, 255, 90, 0.10);
+            color: rgba(255, 255, 255, 0.86);
+            font-weight: 620;
+        }
+
+        .toast.is-visible {
+            display: block;
+        }
+
+        .toast.is-error {
+            border-color: rgba(255, 92, 122, 0.35);
+            background: rgba(255, 92, 122, 0.12);
+        }
+
+        html.is-modal-open,
+        html.is-modal-open body {
+            overflow: hidden;
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            padding: 18px;
+            background: rgba(0, 0, 0, 0.66);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 180ms ease;
+            z-index: 120;
+        }
+
+        .modal-backdrop.is-open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal {
+            width: min(860px, 100%);
+            max-height: calc(100dvh - 48px);
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(7, 10, 15, 0.92);
+            box-shadow: var(--shadow);
+            transform: translateY(10px) scale(0.99);
+            opacity: 0;
+            transition: transform 220ms ease, opacity 220ms ease;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .modal-sm {
+            width: min(620px, 100%);
+        }
+
+        .modal-backdrop.is-open .modal {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+
+        .modal-head {
+            padding: 16px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            flex: 0 0 auto;
+        }
+
+        .modal-body {
+            padding: 16px;
+            overflow: auto;
+            flex: 1 1 auto;
+            min-height: 0;
+        }
+
+        .modal-close {
+            padding: 10px 10px;
+        }
+
+        .modal-actions {
+            margin-top: 10px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.10);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            position: sticky;
+            bottom: 0;
+            background: rgba(7, 10, 15, 0.92);
+            padding-bottom: 10px;
+        }
+
+        .modal-actions-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dash-muted {
+            color: var(--faint);
+            font-weight: 600;
+            font-size: 0.92rem;
+        }
+
+        .dash-hero {
+            padding: clamp(34px, 4vw, 56px) 0 30px;
+        }
+
+        .dash-hero-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 16px;
+            align-items: start;
+        }
+
+        .dash-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(0, 0, 0, 0.22);
+            color: rgba(255, 255, 255, 0.86);
+            font-weight: 600;
+            font-size: 0.92rem;
+        }
+
+        .dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 99px;
+            background: rgba(183, 255, 90, 0.88);
+            box-shadow: 0 0 0 6px rgba(183, 255, 90, 0.16);
+        }
+
+        .dash-title {
+            margin-top: 14px;
+            font-size: clamp(1.9rem, 2.2vw + 1rem, 3rem);
+            line-height: 1.06;
+            letter-spacing: -0.02em;
+        }
+
+        .dash-subtitle {
+            margin-top: 12px;
+            font-size: 1.02rem;
+            max-width: 70ch;
+        }
+
+        .dash-actions {
+            margin-top: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .dash-stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .dash-stat {
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            border-radius: 16px;
+            padding: 14px;
+            background: rgba(0, 0, 0, 0.18);
+        }
+
+        .dash-stat strong {
+            display: block;
+            font-size: 1.25rem;
+            letter-spacing: -0.01em;
+        }
+
+        .dash-stat span {
+            display: block;
+            margin-top: 6px;
+            color: var(--faint);
+            font-size: 0.92rem;
+            font-weight: 600;
+        }
+
+        .dash-breakdown {
+            margin-top: 14px;
+            border-radius: var(--radius);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            background: rgba(0, 0, 0, 0.16);
+            padding: 16px;
+        }
+
+        .dash-breakdown-head {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .dash-bars {
+            margin-top: 12px;
+            display: grid;
+            gap: 10px;
+        }
+
+        .dash-bar-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .dash-bar-track {
+            height: 10px;
+            margin-top: 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            background: rgba(255, 255, 255, 0.04);
+            overflow: hidden;
+        }
+
+        .dash-bar-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(135deg, rgba(183, 255, 90, 0.85), rgba(122, 162, 255, 0.70));
+        }
+
+        .dash-toolbar {
+            border-radius: var(--radius);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            background: rgba(0, 0, 0, 0.16);
+            padding: 14px;
+            display: grid;
+            grid-template-columns: 1.25fr 1fr 1fr auto;
+            gap: 12px;
+            align-items: end;
+        }
+
+        .dash-field {
+            display: grid;
+            gap: 8px;
+            font-weight: 650;
+            color: rgba(255, 255, 255, 0.82);
+            font-size: 0.95rem;
+        }
+
+        .dash-toolbar-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .dash-grid {
+            margin-top: 14px;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .dash-card {
+            border-radius: var(--radius);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.03));
+            overflow: hidden;
+            box-shadow: 0 18px 60px rgba(0, 0, 0, 0.30);
+        }
+
+        .dash-card-media {
+            --project-image: none;
+            aspect-ratio: 16 / 9;
+            background-color: rgba(0, 0, 0, 0.22);
+            background-image: var(--project-image),
+                radial-gradient(900px 260px at 20% 20%, rgba(183, 255, 90, 0.16), transparent 55%),
+                radial-gradient(900px 260px at 80% 25%, rgba(122, 162, 255, 0.14), transparent 55%);
+            background-size: cover, auto, auto;
+            background-position: center, center, center;
+            background-repeat: no-repeat;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .dash-card-body {
+            padding: 14px;
+            display: grid;
+            gap: 10px;
+        }
+
+        .dash-card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .dash-card-title strong {
+            display: block;
+            font-weight: 780;
+            letter-spacing: -0.01em;
+        }
+
+        .dash-card-title small {
+            display: block;
+            margin-top: 6px;
+            color: rgba(255, 255, 255, 0.80);
+            font-weight: 700;
+        }
+
+        .dash-card-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .dash-card-desc {
+            color: rgba(255, 255, 255, 0.72);
+        }
+
+        .dash-card-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .dash-card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dash-link {
+            color: rgba(183, 255, 90, 0.92);
+            font-weight: 700;
+            padding: 6px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(183, 255, 90, 0.22);
+            background: rgba(183, 255, 90, 0.08);
+        }
+
+        .dash-empty {
+            margin-top: 14px;
+        }
+
+        .dash-empty-actions {
+            margin-top: 12px;
+        }
+
+        .fields {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .dash-preview {
+            border-radius: var(--radius);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            background: rgba(0, 0, 0, 0.16);
+            overflow: hidden;
+        }
+
+        .dash-preview-media {
+            --project-image: none;
+            aspect-ratio: 16 / 9;
+            background-color: rgba(0, 0, 0, 0.22);
+            background-image: var(--project-image),
+                radial-gradient(900px 260px at 20% 20%, rgba(183, 255, 90, 0.16), transparent 55%),
+                radial-gradient(900px 260px at 80% 25%, rgba(122, 162, 255, 0.14), transparent 55%);
+            background-size: cover, auto, auto;
+            background-position: center, center, center;
+            background-repeat: no-repeat;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .dash-preview-row {
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .dash-preview-actions {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .dash-preview-meta strong {
+            display: block;
+            font-weight: 760;
+        }
+
+        .dash-preview-meta span {
+            display: block;
+            margin-top: 6px;
+        }
+
+        .msg-stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .msg-toolbar {
+            border-radius: var(--radius);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            background: rgba(0, 0, 0, 0.16);
+            padding: 14px;
+            display: grid;
+            grid-template-columns: 1.25fr 1fr auto;
+            gap: 12px;
+            align-items: end;
+        }
+
+        .msg-grid {
+            margin-top: 14px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .msg-card {
+            border-radius: var(--radius);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.03));
+            box-shadow: 0 18px 60px rgba(0, 0, 0, 0.26);
+            padding: 14px;
+            display: grid;
+            gap: 12px;
+        }
+
+        .msg-card.is-unread {
+            border-color: rgba(183, 255, 90, 0.22);
+            background: linear-gradient(180deg, rgba(183, 255, 90, 0.08), rgba(255, 255, 255, 0.03));
+        }
+
+        .msg-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .msg-head strong {
+            display: block;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+        }
+
+        .msg-meta {
+            margin-top: 6px;
+            color: var(--faint);
+            font-weight: 600;
+            font-size: 0.92rem;
+        }
+
+        .msg-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .msg-text {
+            color: rgba(255, 255, 255, 0.74);
+            white-space: pre-wrap;
+            word-break: break-word;
+            max-height: 220px;
+            overflow: auto;
+            padding-right: 6px;
+        }
+
+        .msg-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 980px) {
+            .dash-hero-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dash-stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .dash-toolbar {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .dash-toolbar-actions {
+                justify-content: flex-start;
+            }
+
+            .dash-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .msg-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .msg-toolbar {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .nav {
+                position: absolute;
+                top: 64px;
+                left: 0;
+                right: 0;
+                display: grid;
+                gap: 6px;
+                padding: 12px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+                background: rgba(7, 10, 15, 0.88);
+                transform-origin: top;
+                transform: scaleY(0.96);
+                opacity: 0;
+                pointer-events: none;
+                transition: opacity 160ms ease, transform 160ms ease;
+            }
+
+            .topbar[data-menu-open="true"] .nav {
+                opacity: 1;
+                transform: scaleY(1);
+                pointer-events: auto;
+            }
+
+            .nav a {
+                padding: 12px 12px;
+            }
+
+            .actions {
+                gap: 10px;
+            }
+
+            .menu-btn {
+                display: inline-flex;
+            }
+
+            .fields {
+                grid-template-columns: 1fr;
+            }
+
+            .dash-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .dash-toolbar {
+                grid-template-columns: 1fr;
+            }
+
+            .msg-toolbar {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .reveal {
+                transition: none;
+                transform: none;
+                opacity: 1;
+            }
+
+            .btn {
+                transition: none;
+            }
+
+            .modal {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="topbar" data-menu-open="false">
+        <div class="container topbar-inner">
+            <a class="brand" href="https://ahmad46589.github.io/AA/" aria-label="Apex Agency home">
+                <span class="mark" aria-hidden="true"></span>
+                <span>
+                    <strong>Apex Agency</strong>
+                    <small>Projects dashboard</small>
+                </span>
+            </a>
+
+            <nav class="nav" aria-label="Dashboard navigation">
+                <a href="#stats">Statistics</a>
+                <a href="#messages">Messages</a>
+                <a href="#manage">Manage projects</a>
+                <a href="https://ahmad46589.github.io/AA/">View live page</a>
+            </nav>
+
+            <div class="actions">
+                <button class="btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false"
+                    data-menu-button="true">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none">
+                        <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" />
+                    </svg>
+                </button>
+                <button class="btn btn-primary" type="button" data-open-project-modal="true">
+                    <strong>Add project</strong>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="dash-hero" aria-label="Dashboard overview">
+            <div class="container dash-hero-grid">
+                <div class="panel reveal">
+                    <div class="dash-kicker">
+                        <span class="dot" aria-hidden="true"></span>
+                        Project management for the live Projects page
+                    </div>
+                    <h1 class="dash-title">Manage projects with speed and clarity.</h1>
+                    <p class="dash-subtitle">
+                        Add, edit, and delete Projects. Updates sync instantly to the website’s Projects section using
+                        local storage.
+                    </p>
+                    <div class="dash-actions">
+                        <button class="btn btn-primary" type="button" data-open-project-modal="true">
+                            <strong>Create a project</strong>
+                        </button>
+                        <a class="btn" href="https://ahmad46589.github.io/AA/">Open live Projects</a>
+                    </div>
+                </div>
+
+                <div class="panel reveal">
+                    <h3>Management standards</h3>
+                    <p>
+                        Keep entries consistent: clean titles, precise descriptions, clear services, and accurate
+                        pricing. Use real image URLs or leave images blank for a premium placeholder.
+                    </p>
+                    <div class="list" aria-label="Dashboard guidelines">
+                        <div class="item">
+                            <span class="badge" aria-hidden="true"></span>
+                            <div>
+                                <strong>Consistency</strong>
+                                <span>Use consistent services/tags to improve filtering and reporting.</span>
+                            </div>
+                        </div>
+                        <div class="item">
+                            <span class="badge" aria-hidden="true"></span>
+                            <div>
+                                <strong>Accuracy</strong>
+                                <span>Costs and links must match the final client deliverable.</span>
+                            </div>
+                        </div>
+                        <div class="item">
+                            <span class="badge" aria-hidden="true"></span>
+                            <div>
+                                <strong>Speed</strong>
+                                <span>Changes reflect immediately across open tabs.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="stats" aria-label="Statistics">
+            <div class="container">
+                <div class="section-head reveal">
+                    <div>
+                        <h2>Statistics</h2>
+                        <p>Monitor your project portfolio at a glance.</p>
+                    </div>
+                </div>
+
+                <div class="dash-stats reveal" role="list" aria-label="Project statistics">
+                    <div class="dash-stat" role="listitem">
+                        <strong id="statTotal">0</strong>
+                        <span>Total projects</span>
+                    </div>
+                    <div class="dash-stat" role="listitem">
+                        <strong id="statValue">$0</strong>
+                        <span>Total listed value</span>
+                    </div>
+                    <div class="dash-stat" role="listitem">
+                        <strong id="statAvg">$0</strong>
+                        <span>Average cost</span>
+                    </div>
+                    <div class="dash-stat" role="listitem">
+                        <strong id="statUpdated">—</strong>
+                        <span>Last updated</span>
+                    </div>
+                </div>
+
+                <div class="dash-breakdown reveal" aria-label="Services breakdown">
+                    <div class="dash-breakdown-head">
+                        <h3>Services breakdown</h3>
+                        <span class="dash-muted">Projects by services/type</span>
+                    </div>
+                    <div class="dash-bars" id="servicesBars"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="messages" aria-label="Messages">
+            <div class="container">
+                <div class="section-head reveal">
+                    <div>
+                        <h2>Messages</h2>
+                        <p>Live inquiries captured from the website contact form.</p>
+                    </div>
+                    <a class="btn" href="https://ahmad46589.github.io/AA/">Open contact form</a>
+                </div>
+
+                <div class="msg-stats reveal" role="list" aria-label="Message statistics">
+                    <div class="dash-stat" role="listitem">
+                        <strong id="msgTotal">0</strong>
+                        <span>Total messages</span>
+                    </div>
+                    <div class="dash-stat" role="listitem">
+                        <strong id="msgUnread">0</strong>
+                        <span>Unread</span>
+                    </div>
+                    <div class="dash-stat" role="listitem">
+                        <strong id="msgLast">—</strong>
+                        <span>Last received</span>
+                    </div>
+                </div>
+
+                <div class="msg-toolbar reveal" aria-label="Message tools">
+                    <label class="dash-field">
+                        Search
+                        <input id="msgSearch" placeholder="Search name, email, budget, message">
+                    </label>
+                    <label class="dash-field">
+                        Status
+                        <select id="msgFilter">
+                            <option value="" selected>All</option>
+                            <option value="unread">Unread</option>
+                            <option value="read">Read</option>
+                        </select>
+                    </label>
+                    <div class="dash-toolbar-actions">
+                        <button class="btn" type="button" id="markAllRead">Mark all read</button>
+                    </div>
+                </div>
+
+                <div class="msg-grid reveal" id="messageList" role="list" aria-label="Messages list"></div>
+
+                <div class="dash-empty panel reveal" id="messagesEmpty" hidden>
+                    <h3>No messages found</h3>
+                    <p>When a visitor submits the contact form on the main website, it appears here instantly.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="manage" aria-label="Manage projects">
+            <div class="container">
+                <div class="section-head reveal">
+                    <div>
+                        <h2>Manage projects</h2>
+                        <p>Create, update, and remove projects. Use search and filters to move fast.</p>
+                    </div>
+                </div>
+
+                <div class="dash-toolbar reveal" aria-label="Project tools">
+                    <label class="dash-field">
+                        Search
+                        <input id="searchInput" placeholder="Search by name, services, description">
+                    </label>
+                    <label class="dash-field">
+                        Filter by service/type
+                        <select id="serviceFilter">
+                            <option value="" selected>All services</option>
+                        </select>
+                    </label>
+                    <label class="dash-field">
+                        Sort
+                        <select id="sortSelect">
+                            <option value="updatedDesc" selected>Last updated</option>
+                            <option value="nameAsc">Name (A–Z)</option>
+                            <option value="costDesc">Cost (high–low)</option>
+                            <option value="costAsc">Cost (low–high)</option>
+                        </select>
+                    </label>
+                    <div class="dash-toolbar-actions">
+                        <button class="btn btn-primary" type="button" data-open-project-modal="true">
+                            <strong>Add project</strong>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="dash-grid reveal" id="adminProjects" role="list" aria-label="Projects list"></div>
+
+                <div class="dash-empty panel reveal" id="emptyState" hidden>
+                    <h3>No projects found</h3>
+                    <p>Adjust your search/filter, or create a new project.</p>
+                    <div class="dash-empty-actions">
+                        <button class="btn btn-primary" type="button" data-open-project-modal="true">
+                            <strong>Create a project</strong>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal-backdrop" data-modal="project" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-label="Project editor">
+            <div class="modal-head">
+                <div>
+                    <h3 id="modalTitle">Add project</h3>
+                    <p class="dash-muted" id="modalSubtitle">Create a new project entry for the live Projects page.</p>
+                </div>
+                <button class="btn modal-close" type="button" data-close-modal="project" aria-label="Close modal">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none">
+                        <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </button>
+            </div>
+
+            <form id="projectForm" class="modal-body" novalidate>
+                <div class="fields">
+                    <label>
+                        Project name
+                        <input name="name" required placeholder="e.g., Obsidian Legal">
+                    </label>
+                    <label>
+                        Services / type
+                        <input name="services" required placeholder="e.g., Service site, Static, SEO-ready">
+                    </label>
+                </div>
+
+                <div class="fields">
+                    <label>
+                        Project cost (USD)
+                        <input name="cost" inputmode="decimal" placeholder="e.g., 1800">
+                    </label>
+                    <label>
+                        Direct project link
+                        <input name="link" type="url" placeholder="https://example.com">
+                    </label>
+                </div>
+
+                <label>
+                    Project images (URLs)
+                    <textarea name="images"
+                        placeholder="Add one URL per line (or separate with commas). Leave blank for placeholder media."></textarea>
+                </label>
+
+                <div class="dash-preview" aria-label="Image preview" hidden>
+                    <div class="dash-preview-media" id="previewMedia" aria-hidden="true"></div>
+                    <div class="dash-preview-row">
+                        <div class="dash-preview-meta">
+                            <strong id="previewCount">0 images</strong>
+                            <span class="dash-muted">Use arrows to preview the slider</span>
+                        </div>
+                        <div class="dash-preview-actions">
+                            <button class="btn btn-small" type="button" data-preview-prev="true"
+                                aria-label="Previous image">
+                                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none">
+                                    <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </button>
+                            <button class="btn btn-small" type="button" data-preview-next="true"
+                                aria-label="Next image">
+                                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none">
+                                    <path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                </svg>
+                            </button>
+                            <button class="btn" type="button" data-clear-images="true">Clear images</button>
+                        </div>
+                    </div>
+                </div>
+
+                <label>
+                    Project description
+                    <textarea name="description" required
+                        placeholder="Write a concise description focused on outcomes and quality."></textarea>
+                </label>
+
+                <div class="modal-actions">
+                    <div class="dash-muted">Edits sync instantly to the live Projects page.</div>
+                    <div class="modal-actions-right">
+                        <button class="btn" type="button" data-close-modal="project">Cancel</button>
+                        <button class="btn btn-primary" type="submit"><strong id="saveLabel">Save
+                                project</strong></button>
+                    </div>
+                </div>
+
+                <div class="toast" id="dashToast" role="status" aria-live="polite"></div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" data-modal="confirm" aria-hidden="true">
+        <div class="modal modal-sm" role="dialog" aria-modal="true" aria-label="Confirm action">
+            <div class="modal-head">
+                <div>
+                    <h3>Confirm delete</h3>
+                    <p class="dash-muted" id="confirmText">This action cannot be undone.</p>
+                </div>
+                <button class="btn modal-close" type="button" data-close-modal="confirm" aria-label="Close modal">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none">
+                        <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-actions">
+                    <div class="dash-muted">Permanent removal from the live Projects list.</div>
+                    <div class="modal-actions-right">
+                        <button class="btn" type="button" data-close-modal="confirm">Cancel</button>
+                        <button class="btn btn-danger" type="button" id="confirmDelete"><strong>Delete</strong></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (() => {
+            const STORAGE_KEY = 'apex.projects.v1';
+            const MESSAGE_KEY = 'apex.messages.v1';
+            const DRAFT_KEY = 'apex.dashboard.projectDraft.v1';
+
+            const readJson = (key) => {
+                try {
+                    const raw = localStorage.getItem(key);
+                    if (!raw) return null;
+                    return JSON.parse(raw);
+                } catch {
+                    return null;
+                }
+            };
+
+            const writeJson = (key, value) => {
+                localStorage.setItem(key, JSON.stringify(value));
+            };
+
+            const topbar = document.querySelector('.topbar');
+            const menuButton = document.querySelector('[data-menu-button="true"]');
+            const nav = document.querySelector('.nav');
+
+            const setMenuOpen = (open) => {
+                topbar?.setAttribute('data-menu-open', open ? 'true' : 'false');
+                menuButton?.setAttribute('aria-expanded', open ? 'true' : 'false');
+            };
+
+            menuButton?.addEventListener('click', () => {
+                const isOpen = topbar?.getAttribute('data-menu-open') === 'true';
+                setMenuOpen(!isOpen);
+            });
+
+            nav?.addEventListener('click', (e) => {
+                const target = e.target;
+                if (target instanceof HTMLAnchorElement && topbar?.getAttribute('data-menu-open') === 'true') {
+                    setMenuOpen(false);
+                }
+            });
+
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    setMenuOpen(false);
+                    closeModal('project');
+                    closeModal('confirm');
+                }
+            });
+
+            const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+            let revealObserver = null;
+            const setupReveal = () => {
+                const els = Array.from(document.querySelectorAll('.reveal'));
+                if (reducedMotion) {
+                    els.forEach((el) => el.classList.add('is-visible'));
+                    return;
+                }
+                revealObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            revealObserver?.unobserve(entry.target);
+                        }
+                    }
+                }, { threshold: 0.18, rootMargin: '0px 0px -10% 0px' });
+                els.forEach((el) => revealObserver?.observe(el));
+            };
+            setupReveal();
+
+            const modalBackdrops = {
+                project: document.querySelector('[data-modal="project"]'),
+                confirm: document.querySelector('[data-modal="confirm"]')
+            };
+
+            const openModal = (name) => {
+                const el = modalBackdrops[name];
+                if (!el) return;
+                el.classList.add('is-open');
+                el.setAttribute('aria-hidden', 'false');
+                document.documentElement.classList.add('is-modal-open');
+            };
+
+            const closeModal = (name) => {
+                const el = modalBackdrops[name];
+                if (!el) return;
+                el.classList.remove('is-open');
+                el.setAttribute('aria-hidden', 'true');
+                if (!Object.values(modalBackdrops).some((m) => m?.classList.contains('is-open'))) {
+                    document.documentElement.classList.remove('is-modal-open');
+                }
+            };
+
+            document.addEventListener('click', (e) => {
+                const target = e.target;
+                if (!(target instanceof HTMLElement)) return;
+                const openProject = target.closest('[data-open-project-modal="true"]');
+                if (openProject) {
+                    openProjectModal();
+                    return;
+                }
+                const closeBtn = target.closest('[data-close-modal]');
+                if (closeBtn) {
+                    const name = closeBtn.getAttribute('data-close-modal');
+                    if (name) closeModal(name);
+                    return;
+                }
+                const backdrop = target.closest('.modal-backdrop');
+                const modal = target.closest('.modal');
+                if (backdrop && !modal) {
+                    const name = backdrop.getAttribute('data-modal');
+                    if (name) closeModal(name);
+                }
+            });
+
+            const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+
+            const slug = (value) => String(value || '')
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, '-')
+                .replace(/(^-|-$)/g, '')
+                .slice(0, 60) || `project-${Date.now()}`;
+
+            const cssEscape = (value) => {
+                if (window.CSS?.escape) return window.CSS.escape(String(value));
+                return String(value).replace(/[^a-zA-Z0-9_-]/g, (m) => `\\${m}`);
+            };
+
+            const parseImages = (value) => String(value || '')
+                .split(/[\n,]+/g)
+                .map((s) => s.trim())
+                .filter(Boolean);
+
+            const parseCost = (value) => {
+                const raw = String(value || '').trim();
+                if (!raw) return null;
+                const num = Number(raw.replace(/[^0-9.]/g, ''));
+                return Number.isFinite(num) ? num : null;
+            };
+
+            const defaultProjects = () => ([
+                {
+                    id: 'obsidian-legal',
+                    name: 'Obsidian Legal',
+                    services: 'Service site, Static, SEO-ready',
+                    description: 'Dark premium layout with clear service pages and conversion-focused contact flow.',
+                    cost: 1800,
+                    link: '',
+                    images: [],
+                    updatedAt: Date.now() - 1000 * 60 * 60 * 24 * 5
+                },
+                {
+                    id: 'northline-studio',
+                    name: 'Northline Studio',
+                    services: 'Portfolio, Static, Responsive',
+                    description: 'Minimal grid portfolio with refined typography and a strong visual hierarchy.',
+                    cost: 1500,
+                    link: '',
+                    images: [],
+                    updatedAt: Date.now() - 1000 * 60 * 60 * 24 * 4
+                },
+                {
+                    id: 'vanta-fitness',
+                    name: 'Vanta Fitness',
+                    services: 'Landing, Pricing, Leads',
+                    description: 'High-contrast hero, pricing section, and strong CTA placement for leads.',
+                    cost: 1200,
+                    link: '',
+                    images: [],
+                    updatedAt: Date.now() - 1000 * 60 * 60 * 24 * 3
+                },
+                {
+                    id: 'aurum-interiors',
+                    name: 'Aurum Interiors',
+                    services: 'Showcase, Luxury, Grid',
+                    description: 'Elegant case-style sections with premium spacing and visual focus.',
+                    cost: 2400,
+                    link: '',
+                    images: [],
+                    updatedAt: Date.now() - 1000 * 60 * 60 * 24 * 2
+                },
+                {
+                    id: 'keystone-repair',
+                    name: 'Keystone Repair',
+                    services: 'Local, Conversion, Mobile-first',
+                    description: 'Fast-loading service sections built for clarity and quick mobile navigation.',
+                    cost: 900,
+                    link: '',
+                    images: [],
+                    updatedAt: Date.now() - 1000 * 60 * 60 * 24
+                },
+                {
+                    id: 'blackridge-consulting',
+                    name: 'Blackridge Consulting',
+                    services: 'Corporate, Trust, Structured',
+                    description: 'Trust-led layout with service clarity, proof points, and streamlined inquiry form.',
+                    cost: 3200,
+                    link: '',
+                    images: [],
+                    updatedAt: Date.now()
+                }
+            ]);
+
+            const readProjects = () => {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (!raw) return null;
+                    const parsed = JSON.parse(raw);
+                    return Array.isArray(parsed) ? parsed : null;
+                } catch {
+                    return null;
+                }
+            };
+
+            const writeProjects = (projects) => {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+            };
+
+            const ensureProjects = () => {
+                const existing = readProjects();
+                if (existing && existing.length) return existing;
+                const seeded = defaultProjects();
+                writeProjects(seeded);
+                return seeded;
+            };
+
+            const readMessages = () => {
+                const parsed = readJson(MESSAGE_KEY);
+                return Array.isArray(parsed) ? parsed : [];
+            };
+
+            const writeMessages = (messages) => {
+                writeJson(MESSAGE_KEY, messages);
+            };
+
+            const normalizeMessage = (m) => {
+                const createdAt = Number(m?.createdAt || m?.created || Date.now());
+                const id = String(m?.id || '').trim() || `msg-${createdAt}-${Math.random().toString(16).slice(2)}`;
+                return {
+                    id,
+                    name: String(m?.name || '').trim(),
+                    email: String(m?.email || '').trim(),
+                    company: String(m?.company || '').trim(),
+                    budget: String(m?.budget || '').trim(),
+                    message: String(m?.message || '').trim(),
+                    createdAt,
+                    read: Boolean(m?.read)
+                };
+            };
+
+            const readDraft = () => {
+                const draft = readJson(DRAFT_KEY);
+                if (!draft || typeof draft !== 'object') return null;
+                return draft;
+            };
+
+            const writeDraft = (draft) => {
+                writeJson(DRAFT_KEY, draft);
+            };
+
+            const clearDraft = () => {
+                localStorage.removeItem(DRAFT_KEY);
+            };
+
+            const normalizeProject = (project) => {
+                const id = String(project?.id || '').trim() || slug(project?.name);
+                return {
+                    id,
+                    name: String(project?.name || '').trim(),
+                    services: String(project?.services || '').trim(),
+                    description: String(project?.description || '').trim(),
+                    cost: project?.cost === null || project?.cost === undefined ? null : Number(project.cost),
+                    link: String(project?.link || '').trim(),
+                    images: Array.isArray(project?.images) ? project.images.map((s) => String(s).trim()).filter(Boolean) : [],
+                    updatedAt: Number(project?.updatedAt || Date.now())
+                };
+            };
+
+            const state = {
+                projects: ensureProjects().map(normalizeProject),
+                messages: readMessages().map(normalizeMessage),
+                editingId: null,
+                pendingDeleteId: null
+            };
+
+            const elTotal = document.getElementById('statTotal');
+            const elValue = document.getElementById('statValue');
+            const elAvg = document.getElementById('statAvg');
+            const elUpdated = document.getElementById('statUpdated');
+            const bars = document.getElementById('servicesBars');
+
+            const msgTotal = document.getElementById('msgTotal');
+            const msgUnread = document.getElementById('msgUnread');
+            const msgLast = document.getElementById('msgLast');
+            const msgSearch = document.getElementById('msgSearch');
+            const msgFilter = document.getElementById('msgFilter');
+            const markAllRead = document.getElementById('markAllRead');
+            const messageList = document.getElementById('messageList');
+            const messagesEmpty = document.getElementById('messagesEmpty');
+
+            const adminGrid = document.getElementById('adminProjects');
+            const emptyState = document.getElementById('emptyState');
+            const searchInput = document.getElementById('searchInput');
+            const serviceFilter = document.getElementById('serviceFilter');
+            const sortSelect = document.getElementById('sortSelect');
+
+            const projectModalTitle = document.getElementById('modalTitle');
+            const projectModalSubtitle = document.getElementById('modalSubtitle');
+            const saveLabel = document.getElementById('saveLabel');
+            const form = document.getElementById('projectForm');
+            const toast = document.getElementById('dashToast');
+            const preview = document.querySelector('.dash-preview');
+            const previewMedia = document.getElementById('previewMedia');
+            const previewCount = document.getElementById('previewCount');
+            const previewPrev = document.querySelector('[data-preview-prev="true"]');
+            const previewNext = document.querySelector('[data-preview-next="true"]');
+            const confirmText = document.getElementById('confirmText');
+            const confirmDelete = document.getElementById('confirmDelete');
+            let previewIndex = 0;
+
+            const showToast = (message, type) => {
+                if (!toast) return;
+                toast.textContent = message;
+                toast.classList.add('is-visible');
+                toast.classList.toggle('is-error', type === 'error');
+                window.clearTimeout(showToast._t);
+                showToast._t = window.setTimeout(() => toast.classList.remove('is-visible'), 5200);
+            };
+
+            const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => {
+                const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+                return map[ch] || ch;
+            });
+
+            const formatServices = (value) => String(value || '')
+                .split(',')
+                .map((s) => s.trim())
+                .filter(Boolean);
+
+            const currentMsgQuery = () => String(msgSearch?.value || '').trim().toLowerCase();
+            const currentMsgFilter = () => String(msgFilter?.value || '');
+
+            const updateServiceOptions = () => {
+                const services = new Set();
+                for (const p of state.projects) {
+                    formatServices(p.services).forEach((s) => services.add(s));
+                }
+                const sorted = Array.from(services).sort((a, b) => a.localeCompare(b));
+                const current = serviceFilter?.value || '';
+                if (serviceFilter) {
+                    serviceFilter.innerHTML = '<option value="" selected>All services</option>' +
+                        sorted.map((s) => `<option value="${encodeURIComponent(s)}">${s}</option>`).join('');
+                    serviceFilter.value = current;
+                }
+            };
+
+            const currentQuery = () => String(searchInput?.value || '').trim().toLowerCase();
+            const currentService = () => decodeURIComponent(String(serviceFilter?.value || ''));
+            const currentSort = () => String(sortSelect?.value || 'updatedDesc');
+
+            const sortProjects = (projects) => {
+                const sort = currentSort();
+                const list = [...projects];
+                if (sort === 'nameAsc') return list.sort((a, b) => a.name.localeCompare(b.name));
+                if (sort === 'costAsc') return list.sort((a, b) => (a.cost ?? 0) - (b.cost ?? 0));
+                if (sort === 'costDesc') return list.sort((a, b) => (b.cost ?? 0) - (a.cost ?? 0));
+                return list.sort((a, b) => (b.updatedAt ?? 0) - (a.updatedAt ?? 0));
+            };
+
+            const getVisibleProjects = () => {
+                const q = currentQuery();
+                const service = currentService();
+                const filtered = state.projects.filter((p) => {
+                    const hay = `${p.name} ${p.services} ${p.description}`.toLowerCase();
+                    if (q && !hay.includes(q)) return false;
+                    if (service) {
+                        const hasService = formatServices(p.services).some((s) => s.toLowerCase() === service.toLowerCase());
+                        if (!hasService) return false;
+                    }
+                    return true;
+                });
+                return sortProjects(filtered);
+            };
+
+            const getVisibleMessages = () => {
+                const q = currentMsgQuery();
+                const filter = currentMsgFilter();
+                const list = [...state.messages].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                return list.filter((m) => {
+                    if (filter === 'unread' && m.read) return false;
+                    if (filter === 'read' && !m.read) return false;
+                    if (!q) return true;
+                    const hay = `${m.name} ${m.email} ${m.company} ${m.budget} ${m.message}`.toLowerCase();
+                    return hay.includes(q);
+                });
+            };
+
+            const renderMessageStats = () => {
+                const total = state.messages.length;
+                const unread = state.messages.filter((m) => !m.read).length;
+                const last = state.messages.reduce((max, m) => Math.max(max, m.createdAt || 0), 0);
+                if (msgTotal) msgTotal.textContent = String(total);
+                if (msgUnread) msgUnread.textContent = String(unread);
+                if (msgLast) msgLast.textContent = last ? new Date(last).toLocaleString() : '—';
+            };
+
+            const renderStats = () => {
+                const total = state.projects.length;
+                const costs = state.projects.map((p) => p.cost).filter((n) => Number.isFinite(n));
+                const sum = costs.reduce((a, b) => a + b, 0);
+                const avg = costs.length ? sum / costs.length : 0;
+                const last = state.projects.reduce((max, p) => Math.max(max, p.updatedAt || 0), 0);
+
+                if (elTotal) elTotal.textContent = String(total);
+                if (elValue) elValue.textContent = money.format(sum || 0);
+                if (elAvg) elAvg.textContent = money.format(avg || 0);
+                if (elUpdated) elUpdated.textContent = last ? new Date(last).toLocaleString() : '—';
+
+                const counts = new Map();
+                for (const p of state.projects) {
+                    for (const s of formatServices(p.services)) {
+                        counts.set(s, (counts.get(s) || 0) + 1);
+                    }
+                }
+                const items = Array.from(counts.entries()).sort((a, b) => b[1] - a[1]).slice(0, 8);
+                const max = items.reduce((m, [, c]) => Math.max(m, c), 1);
+                if (bars) {
+                    bars.innerHTML = items.map(([name, count]) => {
+                        const pct = Math.round((count / max) * 100);
+                        return `
+                            <div class="dash-bar" role="listitem" aria-label="${name} ${count}">
+                                <div class="dash-bar-row">
+                                    <strong>${name}</strong>
+                                    <span class="dash-muted">${count}</span>
+                                </div>
+                                <div class="dash-bar-track" aria-hidden="true">
+                                    <div class="dash-bar-fill" style="width:${pct}%"></div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('') || `<p class="dash-muted">No services found yet.</p>`;
+                }
+            };
+
+            const persistMessages = () => {
+                const next = state.messages.map(normalizeMessage);
+                state.messages = next;
+                writeMessages(next);
+                renderMessageStats();
+                renderMessages();
+            };
+
+            const messageCard = (m) => {
+                const safeId = escapeHtml(m.id);
+                const safeName = escapeHtml(m.name || 'Website inquiry');
+                const meta = [m.email, m.company, m.budget].map((v) => String(v || '').trim()).filter(Boolean).join(' • ');
+                const safeMeta = escapeHtml(meta || '—');
+                const safeText = escapeHtml(m.message || '');
+                const stamp = m.createdAt ? new Date(m.createdAt).toLocaleString() : '—';
+                const safeStamp = escapeHtml(stamp);
+                const isUnread = !m.read;
+                const toggleLabel = isUnread ? 'Mark read' : 'Mark unread';
+                const statusLabel = isUnread ? 'Unread' : 'Read';
+                return `
+                    <article class="msg-card ${isUnread ? 'is-unread' : ''}" role="listitem" data-msg-id="${safeId}">
+                        <div class="msg-head">
+                            <div>
+                                <strong>${safeName}</strong>
+                                <div class="msg-meta">${safeMeta}</div>
+                            </div>
+                            <div class="msg-actions" aria-label="Message actions">
+                                <button class="btn btn-small" type="button" data-msg-action="toggle">${toggleLabel}</button>
+                                <button class="btn btn-small btn-danger" type="button" data-msg-action="delete"><strong>Delete</strong></button>
+                            </div>
+                        </div>
+                        <div class="msg-text">${safeText}</div>
+                        <div class="msg-footer">
+                            <span class="dash-muted">${safeStamp}</span>
+                            <span class="dash-muted">${statusLabel}</span>
+                        </div>
+                    </article>
+                `;
+            };
+
+            const renderMessages = () => {
+                const list = getVisibleMessages();
+                if (messageList) messageList.innerHTML = list.map(messageCard).join('');
+                if (messagesEmpty) messagesEmpty.hidden = list.length !== 0;
+            };
+
+            const animateIn = (el) => {
+                if (reducedMotion) return;
+                el.animate([
+                    { opacity: 0, transform: 'translateY(10px) scale(0.99)' },
+                    { opacity: 1, transform: 'translateY(0) scale(1)' }
+                ], { duration: 220, easing: 'cubic-bezier(.2,.8,.2,1)' });
+            };
+
+            const animateOut = (el) => {
+                if (reducedMotion) return Promise.resolve();
+                const anim = el.animate([
+                    { opacity: 1, transform: 'translateY(0) scale(1)' },
+                    { opacity: 0, transform: 'translateY(8px) scale(0.985)' }
+                ], { duration: 180, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' });
+                return anim.finished.catch(() => { });
+            };
+
+            const projectCard = (p) => {
+                const services = formatServices(p.services);
+                const cost = Number.isFinite(p.cost) ? money.format(p.cost) : '—';
+                const img = p.images?.[0] ? `url("${p.images[0].replace(/"/g, '%22')}")` : 'none';
+                const tags = services.slice(0, 6).map((s) => `<span class="tag">${escapeHtml(s)}</span>`).join('');
+                const safeName = escapeHtml(p.name);
+                const safeDesc = escapeHtml(p.description);
+                const safeCost = escapeHtml(cost);
+                const linkPart = p.link && /^https?:\/\//i.test(p.link)
+                    ? `<a class="dash-link" href="${p.link.replace(/"/g, '%22')}" target="_blank" rel="noopener noreferrer">Open</a>`
+                    : `<span class="dash-muted">No link</span>`;
+                return `
+                    <article class="dash-card" role="listitem" data-id="${p.id}">
+                        <div class="dash-card-media" style="--project-image: ${img};" aria-hidden="true"></div>
+                        <div class="dash-card-body">
+                            <div class="dash-card-top">
+                                <div class="dash-card-title">
+                                    <strong>${safeName}</strong>
+                                    <small>${safeCost}</small>
+                                </div>
+                                <div class="dash-card-actions" aria-label="Project actions">
+                                    <button class="btn btn-small" type="button" data-action="edit">Edit</button>
+                                    <button class="btn btn-small btn-danger" type="button" data-action="delete">Delete</button>
+                                </div>
+                            </div>
+                            <p class="dash-card-desc">${safeDesc}</p>
+                            <div class="dash-card-foot">
+                                <div class="tags" aria-label="Services">${tags}</div>
+                                <div class="dash-card-link">${linkPart}</div>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            };
+
+            const renderList = () => {
+                if (!adminGrid) return;
+                const list = getVisibleProjects();
+                adminGrid.innerHTML = list.map(projectCard).join('');
+                if (revealObserver && !reducedMotion) {
+                    adminGrid.querySelectorAll('.reveal').forEach((el) => revealObserver?.observe(el));
+                }
+                if (emptyState) emptyState.hidden = list.length !== 0;
+            };
+
+            const persist = () => {
+                const next = state.projects.map(normalizeProject);
+                state.projects = next;
+                writeProjects(next);
+                updateServiceOptions();
+                renderStats();
+                renderList();
+            };
+
+            const openProjectModal = (projectId) => {
+                const editing = projectId ? state.projects.find((p) => p.id === projectId) : null;
+                state.editingId = editing?.id || null;
+                previewIndex = 0;
+
+                if (projectModalTitle) projectModalTitle.textContent = editing ? 'Edit project' : 'Add project';
+                if (projectModalSubtitle) projectModalSubtitle.textContent = editing
+                    ? 'Update this project. Changes sync instantly to the live Projects page.'
+                    : 'Create a new project entry for the live Projects page.';
+                if (saveLabel) saveLabel.textContent = editing ? 'Save changes' : 'Save project';
+
+                if (form) {
+                    form.reset();
+                    if (editing) {
+                        form.elements.namedItem('name').value = editing?.name || '';
+                        form.elements.namedItem('services').value = editing?.services || '';
+                        form.elements.namedItem('cost').value = editing?.cost ?? '';
+                        form.elements.namedItem('link').value = editing?.link || '';
+                        form.elements.namedItem('images').value = (editing?.images || []).join('\n');
+                        form.elements.namedItem('description').value = editing?.description || '';
+                    } else {
+                        const draft = readDraft();
+                        if (draft) {
+                            form.elements.namedItem('name').value = String(draft?.name || '');
+                            form.elements.namedItem('services').value = String(draft?.services || '');
+                            form.elements.namedItem('cost').value = draft?.cost ?? '';
+                            form.elements.namedItem('link').value = String(draft?.link || '');
+                            form.elements.namedItem('images').value = String(draft?.images || '');
+                            form.elements.namedItem('description').value = String(draft?.description || '');
+                            if (projectModalSubtitle) projectModalSubtitle.textContent = 'Draft restored. Edits sync instantly to the live Projects page.';
+                        }
+                    }
+                }
+
+                updatePreview();
+                openModal('project');
+                setTimeout(() => form?.querySelector('input[name="name"]')?.focus(), 30);
+            };
+
+            const updatePreview = () => {
+                if (!form || !preview || !previewMedia || !previewCount) return;
+                const urls = parseImages(form.elements.namedItem('images').value);
+                const count = urls.length;
+                preview.hidden = count === 0;
+                previewPrev?.toggleAttribute('disabled', count <= 1);
+                previewNext?.toggleAttribute('disabled', count <= 1);
+                if (count === 0) return;
+                if (previewIndex >= count) previewIndex = 0;
+                if (previewIndex < 0) previewIndex = count - 1;
+                previewCount.textContent = `${previewIndex + 1} / ${count} image${count === 1 ? '' : 's'}`;
+                const img = urls[previewIndex] ? `url("${urls[previewIndex].replace(/"/g, '%22')}")` : 'none';
+                previewMedia.style.setProperty('--project-image', img);
+            };
+
+            let draftSaveTimer = 0;
+            const scheduleDraftSave = () => {
+                if (!form) return;
+                if (state.editingId) return;
+                window.clearTimeout(draftSaveTimer);
+                draftSaveTimer = window.setTimeout(() => {
+                    const draft = {
+                        name: String(form.elements.namedItem('name').value || ''),
+                        services: String(form.elements.namedItem('services').value || ''),
+                        cost: String(form.elements.namedItem('cost').value || ''),
+                        link: String(form.elements.namedItem('link').value || ''),
+                        images: String(form.elements.namedItem('images').value || ''),
+                        description: String(form.elements.namedItem('description').value || ''),
+                        updatedAt: Date.now()
+                    };
+                    writeDraft(draft);
+                }, 240);
+            };
+
+            form?.addEventListener('input', (e) => {
+                const target = e.target;
+                if (target instanceof HTMLTextAreaElement && target.name === 'images') {
+                    previewIndex = 0;
+                    updatePreview();
+                }
+                scheduleDraftSave();
+            });
+
+            document.addEventListener('click', (e) => {
+                const target = e.target;
+                if (!(target instanceof HTMLElement)) return;
+                const prev = target.closest('[data-preview-prev="true"]');
+                if (prev && form) {
+                    const urls = parseImages(form.elements.namedItem('images').value);
+                    if (urls.length > 1) {
+                        previewIndex -= 1;
+                        updatePreview();
+                    }
+                    return;
+                }
+                const next = target.closest('[data-preview-next="true"]');
+                if (next && form) {
+                    const urls = parseImages(form.elements.namedItem('images').value);
+                    if (urls.length > 1) {
+                        previewIndex += 1;
+                        updatePreview();
+                    }
+                    return;
+                }
+                const clear = target.closest('[data-clear-images="true"]');
+                if (clear && form) {
+                    form.elements.namedItem('images').value = '';
+                    previewIndex = 0;
+                    updatePreview();
+                    return;
+                }
+            });
+
+            form?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (!form) return;
+
+                const name = String(form.elements.namedItem('name').value || '').trim();
+                const services = String(form.elements.namedItem('services').value || '').trim();
+                const cost = parseCost(form.elements.namedItem('cost').value);
+                const link = String(form.elements.namedItem('link').value || '').trim();
+                const images = parseImages(form.elements.namedItem('images').value);
+                const description = String(form.elements.namedItem('description').value || '').trim();
+
+                const errors = [];
+                if (!name) errors.push('Project name is required.');
+                if (!services) errors.push('Services / type is required.');
+                if (!description) errors.push('Project description is required.');
+                if (link && !/^https?:\/\//i.test(link)) errors.push('Project link must start with http:// or https://');
+
+                if (errors.length) {
+                    showToast(errors[0], 'error');
+                    return;
+                }
+
+                const id = state.editingId || slug(name);
+                const updatedAt = Date.now();
+
+                const next = normalizeProject({ id, name, services, cost, link, images, description, updatedAt });
+                const existingIdx = state.projects.findIndex((p) => p.id === id);
+                if (existingIdx >= 0) {
+                    state.projects[existingIdx] = next;
+                } else {
+                    state.projects.unshift(next);
+                }
+
+                persist();
+                closeModal('project');
+                clearDraft();
+                requestAnimationFrame(() => {
+                    const card = adminGrid?.querySelector(`[data-id="${cssEscape(id)}"]`);
+                    if (card) animateIn(card);
+                });
+                showToast('Saved. Live Projects updated.', 'ok');
+            });
+
+            const openConfirmDelete = (projectId) => {
+                state.pendingDeleteId = projectId;
+                const p = state.projects.find((x) => x.id === projectId);
+                if (confirmText) confirmText.textContent = `Delete “${p?.name || 'this project'}”? This action cannot be undone.`;
+                openModal('confirm');
+            };
+
+            confirmDelete?.addEventListener('click', async () => {
+                const id = state.pendingDeleteId;
+                if (!id) return;
+                const card = adminGrid?.querySelector(`[data-id="${cssEscape(id)}"]`);
+                if (card) await animateOut(card);
+                state.projects = state.projects.filter((p) => p.id !== id);
+                state.pendingDeleteId = null;
+                persist();
+                closeModal('confirm');
+                showToast('Deleted. Live Projects updated.', 'ok');
+            });
+
+            adminGrid?.addEventListener('click', (e) => {
+                const target = e.target;
+                if (!(target instanceof HTMLElement)) return;
+                const card = target.closest('.dash-card');
+                if (!card) return;
+                const id = card.getAttribute('data-id');
+                const action = target.closest('[data-action]')?.getAttribute('data-action');
+                if (!id || !action) return;
+
+                if (action === 'edit') {
+                    openProjectModal(id);
+                    return;
+                }
+                if (action === 'delete') {
+                    openConfirmDelete(id);
+                    return;
+                }
+            });
+
+            const rerender = () => {
+                updateServiceOptions();
+                renderStats();
+                renderList();
+                renderMessageStats();
+                renderMessages();
+            };
+
+            searchInput?.addEventListener('input', () => renderList());
+            serviceFilter?.addEventListener('change', () => renderList());
+            sortSelect?.addEventListener('change', () => renderList());
+
+            msgSearch?.addEventListener('input', () => renderMessages());
+            msgFilter?.addEventListener('change', () => renderMessages());
+            markAllRead?.addEventListener('click', () => {
+                state.messages = state.messages.map((m) => ({ ...m, read: true }));
+                persistMessages();
+            });
+
+            messageList?.addEventListener('click', (e) => {
+                const target = e.target;
+                if (!(target instanceof HTMLElement)) return;
+                const card = target.closest('.msg-card');
+                if (!card) return;
+                const id = card.getAttribute('data-msg-id');
+                if (!id) return;
+                const action = target.closest('[data-msg-action]')?.getAttribute('data-msg-action');
+
+                const idx = state.messages.findIndex((m) => m.id === id);
+                if (idx < 0) return;
+
+                if (action === 'toggle') {
+                    state.messages[idx] = { ...state.messages[idx], read: !state.messages[idx].read };
+                    persistMessages();
+                    return;
+                }
+                if (action === 'delete') {
+                    state.messages = state.messages.filter((m) => m.id !== id);
+                    persistMessages();
+                    return;
+                }
+
+                if (!state.messages[idx].read) {
+                    state.messages[idx] = { ...state.messages[idx], read: true };
+                    persistMessages();
+                }
+            });
+
+            window.addEventListener('storage', (e) => {
+                if (e.key === STORAGE_KEY) {
+                    const latest = readProjects();
+                    if (!latest) return;
+                    state.projects = latest.map(normalizeProject);
+                    rerender();
+                    return;
+                }
+                if (e.key === MESSAGE_KEY) {
+                    state.messages = readMessages().map(normalizeMessage);
+                    writeMessages(state.messages);
+                    renderMessageStats();
+                    renderMessages();
+                }
+            });
+
+            writeMessages(state.messages);
+            rerender();
+        })();
+    </script>
+</body>
+
+</html>
